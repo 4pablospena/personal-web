@@ -101,7 +101,7 @@ const roles = [
 }
 
 .xp__year {
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
   color: transparent;
   -webkit-text-stroke: 2px currentColor;
   line-height: 1;
@@ -131,7 +131,7 @@ const roles = [
 }
 
 .xp__company {
-  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
 }
 
 .xp__role {

@@ -122,7 +122,7 @@ canvas {
 }
 
 .section-title {
-  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.3rem);
   font-weight: 800;
   font-stretch: 116%;
   text-transform: uppercase;

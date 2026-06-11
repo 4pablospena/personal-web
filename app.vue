@@ -1,7 +1,29 @@
 <script setup lang="ts">
 useSeoMeta({
   ogSiteName: 'Pablo Suárez Peña',
+  ogLocale: 'es_ES',
   twitterCard: 'summary_large_image'
+})
+
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Pablo Suárez Peña',
+        jobTitle: 'Product Engineer',
+        address: { '@type': 'PostalAddress', addressLocality: 'Oviedo', addressCountry: 'ES' },
+        email: 'mailto:4pablosuarezpena@gmail.com',
+        sameAs: [
+          'https://github.com/4pablospena',
+          'https://www.linkedin.com/in/pablospena/'
+        ],
+        knowsAbout: ['Vue', 'Nuxt', 'TypeScript', 'LLM agents', 'Frontend engineering']
+      })
+    }
+  ]
 })
 </script>
 
@@ -11,14 +33,7 @@ useSeoMeta({
     <BackgroundFx />
     <SiteCursor />
     <SiteNav />
-    <main id="main">
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <StackSection />
-      <ContactSection />
-    </main>
+    <NuxtPage />
     <SiteFooter />
   </div>
 </template>

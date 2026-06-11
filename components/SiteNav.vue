@@ -8,6 +8,7 @@ const links = [
 ]
 
 const progress = ref(0)
+const active = ref('')
 
 onMounted(() => {
   const onScroll = () => {
@@ -16,7 +17,27 @@ onMounted(() => {
   }
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
-  onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) active.value = entry.target.id
+      }
+    },
+    { rootMargin: '-30% 0px -60% 0px' }
+  )
+  // La nav se monta antes que las secciones: esperar a que exista el resto del árbol.
+  nextTick(() => {
+    for (const link of links) {
+      const el = document.getElementById(link.id)
+      if (el) spy.observe(el)
+    }
+  })
+
+  onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll)
+    spy.disconnect()
+  })
 })
 </script>
 
@@ -28,7 +49,14 @@ onMounted(() => {
       </a>
       <span class="nav__doc">FICHA TÉCNICA / PRODUCT ENGINEER</span>
       <nav class="nav__links" aria-label="Secciones">
-        <a v-for="link in links" :key="link.id" :href="`#${link.id}`" class="nav__link">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          :href="`#${link.id}`"
+          class="nav__link"
+          :class="{ 'nav__link--active': active === link.id }"
+          :aria-current="active === link.id ? 'true' : undefined"
+        >
           <span class="nav__link-index">[{{ link.index }}]</span>
           <span class="nav__link-label">{{ link.label }}</span>
         </a>
@@ -87,6 +115,11 @@ onMounted(() => {
 
 .nav__link:hover {
   color: var(--accent);
+}
+
+.nav__link--active {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .nav__link-index {

@@ -124,7 +124,7 @@ const specs = [
 }
 
 .about__sign {
-  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   padding: 1.2rem 1rem 0.8rem;
   line-height: 1;
 }

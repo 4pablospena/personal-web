@@ -63,7 +63,7 @@ const socials = [
 
 <style scoped>
 .contact__title {
-  font-size: clamp(2.6rem, 9.5vw, 8.5rem);
+  font-size: clamp(2.2rem, 7vw, 6rem);
   margin-bottom: 1.8rem;
 }
 

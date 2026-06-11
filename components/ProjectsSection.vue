@@ -128,7 +128,7 @@ const projects = [
 }
 
 .work__title {
-  font-size: clamp(2rem, 6vw, 4.4rem);
+  font-size: clamp(1.7rem, 4.4vw, 3.2rem);
   margin-bottom: 1.1rem;
 }
 

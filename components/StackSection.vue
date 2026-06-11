@@ -86,9 +86,16 @@ const levelLabel: Record<Level, string> = {
 <style scoped>
 .inv {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  /* 3 columnas fijas: evita celdas huérfanas en anchos intermedios */
+  grid-template-columns: repeat(3, 1fr);
   border-top: 2px solid var(--line-strong);
   border-left: 2px solid var(--line-strong);
+}
+
+@media (max-width: 980px) {
+  .inv {
+    grid-template-columns: 1fr;
+  }
 }
 
 .inv__group {

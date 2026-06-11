@@ -122,7 +122,7 @@ const marquee = Array(4).fill(
 }
 
 .hero__title {
-  font-size: clamp(4rem, 16.5vw, 13.5rem);
+  font-size: clamp(3.2rem, 12vw, 9.5rem);
   margin-bottom: 1.6rem;
 }
 
@@ -228,5 +228,9 @@ const marquee = Array(4).fill(
   to {
     transform: translateX(-50%);
   }
+}
+
+.hero__marquee:hover .hero__marquee-track {
+  animation-play-state: paused;
 }
 </style>
