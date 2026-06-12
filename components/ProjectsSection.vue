@@ -99,7 +99,7 @@ const projects = [
 .work:hover .work__description,
 .work:hover .work__meta,
 .work:hover .work__tagline {
-  color: rgba(243, 240, 233, 0.7);
+  color: rgba(var(--paper-rgb), 0.7);
 }
 
 .work:hover .work__link {

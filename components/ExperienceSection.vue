@@ -93,7 +93,7 @@ const roles = [
 .xp__row:hover .xp__head,
 .xp__row:hover .xp__summary,
 .xp__row:hover .xp__stack {
-  color: rgba(243, 240, 233, 0.7);
+  color: rgba(var(--paper-rgb), 0.7);
 }
 
 .xp__row:hover .xp__role {

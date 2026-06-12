@@ -55,7 +55,7 @@ onMounted(() => {
           :href="`#${link.id}`"
           class="nav__link"
           :class="{ 'nav__link--active': active === link.id }"
-          :aria-current="active === link.id ? 'true' : undefined"
+          :aria-current="active === link.id ? 'location' : undefined"
         >
           <span class="nav__link-index">[{{ link.index }}]</span>
           <span class="nav__link-label">{{ link.label }}</span>

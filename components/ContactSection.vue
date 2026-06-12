@@ -99,6 +99,11 @@ const socials = [
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   color: var(--accent);
+  transition: color 0.15s ease;
+}
+
+.contact__email:hover .contact__email-action {
+  color: var(--accent);
 }
 
 .contact__socials {
